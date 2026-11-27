@@ -1,0 +1,51 @@
+payer (deployer): 0x4a29a76EC4D23E00A434451b651C18a21C54fD2D
+payer HSK balance: 100000000000000000 wei
+agent:    0x4cEF05A71B0b9eeFa8999Bc61DF95388D009f37B
+payee:    0x9Bc208A57011f748195b12498e1EefB867B3e69C
+attacker: 0xe1F810F56dC1606f06AeA3Ce0427a1De366e67E8
+roles funded: agent=20000000000000000 payee=20000000000000000 attacker=20000000000000000 wei
+deploy output:
+vault: contract PolicyVault 0xAB389cFBe54d29d1975f21376A58f19Fb7BbD35D
+escrow: contract InvoiceEscrow 0x8B1b6B427d4164e6e206022878ac5bA27B289C11
+token: address 0x87F0eBf4FC10AD8e69726900c97032456104751B
+  chainId   133
+  token     0x87F0eBf4FC10AD8e69726900c97032456104751B
+  vault     0xAB389cFBe54d29d1975f21376A58f19Fb7BbD35D
+  escrow    0x8B1b6B427d4164e6e206022878ac5bA27B289C11
+  payer     0x4a29a76EC4D23E00A434451b651C18a21C54fD2D
+deploy CREATE MockToken -> 0x87f0ebf4fc10ad8e69726900c97032456104751b hash=0x783922843b49769f83610c4f35eaac3e01c41edafe295dc96765765eb05e61ca
+deploy CALL MockToken -> 0x87f0ebf4fc10ad8e69726900c97032456104751b hash=0x359de2e59693768b82a4c6dade042b991cb65ac0df3ebb2d2fcbfbd0fb788e27
+deploy CREATE PolicyVault -> 0xab389cfbe54d29d1975f21376a58f19fb7bbd35d hash=0x75fe7c677621056de2f9343f7afa20fdbf5f0ceedee3872766832d8a70f6b175
+deploy CREATE InvoiceEscrow -> 0x8b1b6b427d4164e6e206022878ac5ba27b289c11 hash=0xca53b726511384bdc1139083d66290e3c329bd144cfa6451532f5f704904d669
+deploy CALL PolicyVault -> 0xab389cfbe54d29d1975f21376a58f19fb7bbd35d hash=0x74c1fc223cf07f06c25b04b87a7d504d6ea6e096fde3682c94fe2ba74e3a5481
+token:  0x87f0ebf4fc10ad8e69726900c97032456104751b
+vault:  0xab389cfbe54d29d1975f21376a58f19fb7bbd35d
+escrow: 0x8b1b6b427d4164e6e206022878ac5ba27b289c11
+deployer tUSDP balance: 1000000000000 [1e12] (expect 1000000000000)
+selectors: perTx=0x49aeece1 total=0x57fe2617 notPayee=0x56cab67b wrongState=0xde4168ba revoked=0x524d38ba
+OK   approve vault hash=0x2ea6870946a3688f13aad523bd3178d6f4cbb74e53a2f7067705db1d9aaa2688
+OK   fund vault 100000e6 hash=0xda9d8aa49a39531fd97badc5ba5187ab2ec1d16c9f7ef486a40d49ab8d425dab
+vault token balance: 100000000000 [1e11] (expect 100000000000)
+OK   createSession agent cap 80e6/40e6 hash=0xf2d3ee186d4fdcc3a3e06b25c5ccf545366278e5e97b3e0be115d06f33c1a347
+OK   createInvoice inv1 40e6 hash=0x8aebe933a4c13fa0eed2b9bbfa5c0efef880399a6fb65b3b9020d9a6e17d9a07
+OK   payInvoice inv1 40e6 (agent) hash=0x084754e70ca4a5a4a607c1f7258edcaf4833547be01908e3562323665f58d52c
+OK   payInvoice inv1 again (duplicate, cap room left) reverted as expected (0xde4168ba)
+OK   createInvoice inv2 40e6+1 hash=0xc1bb1541dad6259a80ec780be2590bf0089f17c7fa2d0ccfd21cf07bc22bb3d6
+OK   payInvoice inv2 40000001 (over per-tx cap) reverted as expected (0x49aeece1)
+OK   createInvoice inv2b 40e6 hash=0x7a59847bd5db77c902f344febfaa23f1c4b7ade3935ea480830fe781841cf296
+OK   payInvoice inv2b 40e6 (agent, fills total cap) hash=0x918e4d2795b5e8195c8ba08f837cdfb677756ab55a3066a2da1b0443ad342b4f
+OK   payInvoice inv1 again (duplicate, cap full) reverted as expected (0x57fe2617)
+OK   createInvoice inv3 1 hash=0x1aad7acf9e171133fe5d1b7391ca3f1ba58ded90025a577fdcecc91bc8d67f53
+OK   payInvoice inv3 1 (over total cap) reverted as expected (0x57fe2617)
+OK   createInvoice inv4 attacker payee hash=0xc38d670b9e635b45a89fc5a117dfbef784c8dc36602284e9ddff77bda16af1db
+OK   payInvoice inv4 (non-whitelisted payee) reverted as expected (0x56cab67b)
+OK   confirmDelivery inv1 (release to payee) hash=0xeb6b2576b200fab66e15762d95fd1ff97978b06cf94d987a67b0dd582904bcbf
+payee token balance: 40000000 [4e7] (expect 40000000)
+OK   raiseDispute inv2b hash=0xb5d1096a317c93952097b83693ff33d6c3e0ff88e3b31e07ced198a9a6ae5feb
+OK   resolveDispute inv2b refund=false (refund to vault) hash=0x01f620ce0087dce3f9d14a9fd7536c2c5b60c8e1dc897536c3631576765a1c6e
+vault token balance after refund: 99960000000 [9.996e10] (expect 99960000000)
+OK   revokeSession hash=0x7d01923cf90d5da5665bb39276dc1cef01e88087d2ad2046dc8b057d3b8e9a3f
+OK   createInvoice inv5 1e6 hash=0xcab7a04b3474d9a871e994b2a93d1e6e50e526be564a36b82f293c0ed4c20ea2
+OK   payInvoice inv5 after revoke reverted as expected (0x524d38ba)
+payer HSK balance end: 35066587486997891 wei
+SMOKE DONE

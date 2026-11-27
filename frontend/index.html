@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PolicyPay on HSK — Verified Demo Snapshot</title>
+  <style>
+    /* Self-contained system styling: no fonts, images, or other external assets. */
+    :root {
+      --ink: #172033;
+      --muted: #556176;
+      --line: #d8dfeb;
+      --paper: #ffffff;
+      --background: #f3f6fb;
+      --accent: #174da0;
+      --accent-soft: #e9f0fc;
+      --pass: #14663b;
+      --pass-bg: #e7f6ed;
+      --fail: #a12636;
+      --fail-bg: #fcecef;
+      --warning: #754b00;
+      --warning-bg: #fff5d9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    }
+    code { overflow-wrap: anywhere; word-break: break-word; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .hero {
+      padding: 42px 0 28px;
+      color: #fff;
+      background: #142d55;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    .hero .lead { max-width: 850px; margin: 0; color: #e2ebfa; font-size: 1.08rem; }
+    .snapshot { margin: 20px 0 0; padding: 12px 14px; background: #203e6d; border-radius: 8px; }
+    .notice { margin: 12px 0 0; padding: 12px 14px; border-radius: 8px; }
+    .notice.readonly { color: #102d57; background: #dce9ff; }
+    .notice.demo { color: var(--warning); background: var(--warning-bg); }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .nav a { padding: 8px 12px; color: #fff; border: 1px solid #7592bd; border-radius: 6px; text-decoration: none; }
+    .nav a:hover, .nav a:focus { background: #203e6d; }
+    .sources { margin-top: 18px; color: #dbe6f8; }
+    .sources a { color: #fff; }
+    main { padding: 28px 0 48px; }
+    section.view { scroll-margin-top: 16px; margin-top: 34px; }
+    section.view:first-child { margin-top: 0; }
+    h2 { margin: 0 0 6px; font-size: 1.7rem; }
+    h3 { margin: 0; font-size: 1.15rem; }
+    h4 { margin: 22px 0 10px; font-size: 1rem; }
+    .section-intro { margin: 0 0 16px; color: var(--muted); }
+    .card {
+      margin: 14px 0;
+      padding: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 2px 7px rgba(23, 32, 51, 0.04);
+    }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 12px; }
+    .field { min-width: 0; padding: 11px 12px; background: #f8faff; border: 1px solid #e5eaf3; border-radius: 7px; }
+    .field .label { display: block; margin-bottom: 3px; color: var(--muted); font-size: 0.82rem; font-weight: 650; }
+    .field code { display: block; color: #263750; font-size: 0.83rem; }
+    .amount strong { display: block; font-size: 1.08rem; }
+    .amount code { margin-top: 3px; color: var(--muted); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 750; }
+    .badge.pass { color: var(--pass); background: var(--pass-bg); }
+    .badge.fail { color: var(--fail); background: var(--fail-bg); }
+    .badge.neutral { color: #284d82; background: var(--accent-soft); }
+    .explanation { margin: 14px 0; padding: 13px 15px; color: #573b00; background: var(--warning-bg); border-left: 4px solid #bd850c; }
+    .tx { margin: 10px 0; padding: 13px; background: #f8faff; border: 1px solid var(--line); border-radius: 7px; }
+    .tx-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px; font-weight: 650; }
+    .tx-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 6px 0; color: var(--muted); font-size: 0.9rem; }
+    .full-hash { display: block; padding: 7px 9px; color: #23334c; background: #fff; border: 1px solid #e0e6f0; border-radius: 5px; font-size: 0.78rem; user-select: text; }
+    details { margin-top: 10px; }
+    summary { color: var(--accent); cursor: pointer; font-weight: 650; }
+    .command { margin: 8px 0; padding: 11px 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #eaf0fa; background: #17243a; border-radius: 6px; font-size: 0.79rem; user-select: text; }
+    .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; padding: 0; list-style: none; }
+    .checks li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #f8faff; border: 1px solid var(--line); border-radius: 6px; }
+    .reason { padding: 12px 14px; background: #f8faff; border-left: 4px solid #7294c7; }
+    .reason p { margin: 0 0 6px; }
+    .reason p:last-child { margin-bottom: 0; }
+    .decision-hash { margin-top: 12px; }
+    .deployment .tx { background: #fff; }
+    .deployment-address { margin: 8px 0 12px; }
+    .empty { color: var(--muted); font-style: italic; }
+    footer { padding: 24px 0 36px; color: var(--muted); text-align: center; }
+    #render-error { display: none; margin: 20px auto; padding: 16px; color: var(--fail); background: var(--fail-bg); border: 1px solid #e6aab3; }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 20px, 1180px); }
+      .hero { padding-top: 28px; }
+      .card { padding: 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .checks { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>PolicyPay on HSK</h1>
+      <p class="lead">A policy-enforced agent payment settlement demo on HSK Chain Testnet, with six verifiable agent decisions and 17 successful testnet transactions.</p>
+      <p class="snapshot"><strong>Data snapshot: 2026-11-27 03:57 HKT (demo finished 03:53:41 HKT); session is revoked — this is the final state of the demo run</strong></p>
+      <p class="notice readonly"><strong>Read-only by design:</strong> no wallet connection, no signing, no transactions, and no live RPC calls from this page. Commands below are for independent verification in your own terminal.</p>
+      <p class="notice demo"><strong>tUSDP is a demo-only token with no value; mainnet must use the official settlement token.</strong></p>
+      <nav class="nav" aria-label="Page views">
+        <a href="#policy">Policy Card</a>
+        <a href="#invoices">Invoice Flow</a>
+        <a href="#decisions">Agent Decision Flow</a>
+      </nav>
+      <p class="sources">Source files: <a href="../project/DEPLOY.md">DEPLOY.md</a> · <a href="verified-facts.json">verified facts</a> · <a href="../agent/ledger/demo-run-2026-11-27.json">demo-run ledger</a> · <a href="../agent/ledger/decisions.json">decision ledger</a></p>
+    </div>
+  </header>
+
+  <div id="render-error" class="wrap" role="alert"></div>
+  <main class="wrap">
+    <section aria-labelledby="deployment-title">
+      <h2 id="deployment-title">Deployment Facts</h2>
+      <p class="section-intro" id="chain-facts"></p>
+      <div id="deployments" class="grid"></div>
+    </section>
+
+    <section id="policy" class="view" aria-labelledby="policy-title">
+      <h2 id="policy-title">Policy Card</h2>
+      <p class="section-intro">Final policy session snapshot, including the distinction between arithmetic capacity and the contract’s revoked-session result.</p>
+      <div id="policy-content"></div>
+    </section>
+
+    <section id="invoices" class="view" aria-labelledby="invoices-title">
+      <h2 id="invoices-title">Invoice Flow</h2>
+      <p class="section-intro">Final escrow state and invoice lifecycle transactions. Decision-only log transactions are shown in the Agent Decision Flow.</p>
+      <div id="invoice-content"></div>
+    </section>
+
+    <section id="decisions" class="view" aria-labelledby="decisions-title">
+      <h2 id="decisions-title">Agent Decision Flow</h2>
+      <p class="section-intro">Six recorded agent decisions with all nine policy checks exactly as recorded in the ledger.</p>
+      <div id="decision-content"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Static, reproducible demo evidence for the HSK Chain Horizon Hackathon, Track 2.</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    "use strict";
+
+    // Rendering helpers keep all source values copyable and HTML-escaped.
+    const data = window.POLICYPAY_DATA;
+    const byId = (id) => document.getElementById(id);
+    const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    })[char]);
+
+    function command(text) {
+      return `<pre class="command"><code>${esc(text)}</code></pre>`;
+    }
+
+    function field(label, valueHtml) {
+      return `<div class="field"><span class="label">${esc(label)}</span>${valueHtml}</div>`;
+    }
+
+    function amount(baseUnits, human) {
+      return `<div class="amount"><strong>${esc(human)}</strong><code>${esc(baseUnits)} base units</code></div>`;
+    }
+
+    function shortHash(hash) {
+      return `${hash.slice(0, 10)}…${hash.slice(-8)}`;
+    }
+
+    function receiptCommand(hash) {
+      return `curl -s -X POST ${data.chain.rpc} -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","method":"eth_getTransactionReceipt","params":["${hash}"],"id":1}'`;
+    }
+
+    function sessionCommand() {
+      return `cast call ${data.contracts.vault.address} "session()(address,uint256,uint256,uint256,uint256,bool,bool)" --rpc-url ${data.chain.rpc}`;
+    }
+
+    function remainingCapCommand() {
+      return `cast call ${data.contracts.vault.address} "remainingCap()(uint256)" --rpc-url ${data.chain.rpc}`;
+    }
+
+    function payeeCommand(payee) {
+      return `cast call ${data.contracts.vault.address} "isPayeeAllowed(address)(bool)" ${payee} --rpc-url ${data.chain.rpc}`;
+    }
+
+    function invoiceCommand(invoiceId) {
+      return `cast call ${data.contracts.escrow.address} "invoices(bytes32)(bytes32,address,uint256,uint256,uint256,uint256,uint8)" ${invoiceId} --rpc-url ${data.chain.rpc}`;
+    }
+
+    function balanceCommand(address) {
+      return `cast call ${data.contracts.token.address} "balanceOf(address)(uint256)" ${address} --rpc-url ${data.chain.rpc}`;
+    }
+
+    function transactionCard(tx) {
+      const explorerUrl = `${data.chain.explorer}/tx/${tx.hash}`;
+      const block = tx.blockNumber !== undefined ? tx.blockNumber : tx.block;
+      const blockText = block !== undefined
+        ? `Block ${esc(block)}`
+        : "Block number not provided in source data";
+      const status = tx.status ? `<span class="badge pass">${esc(tx.status)}</span>` : "";
+      return `<article class="tx">
+        <div class="tx-top"><span>${esc(tx.action)}</span>${status}</div>
+        <div class="tx-meta">
+          <a href="${esc(explorerUrl)}" target="_blank" rel="noopener noreferrer">${esc(shortHash(tx.hash))}</a>
+          <span>${blockText}</span>
+        </div>
+        <code class="full-hash">${esc(tx.hash)}</code>
+        <details>
+          <summary>Verify this transaction receipt</summary>
+          ${command(receiptCommand(tx.hash))}
+        </details>
+      </article>`;
+    }
+
+    function renderDeployments() {
+      byId("chain-facts").textContent = `${data.chain.name} · chain ID ${data.chain.chainId} · RPC ${data.chain.rpc}`;
+      const labels = { token: "MockToken / tUSDP", vault: "PolicyVault", escrow: "InvoiceEscrow" };
+      byId("deployments").innerHTML = Object.keys(labels).map((key) => {
+        const contract = data.contracts[key];
+        return `<article class="card deployment">
+          <h3>${esc(labels[key])}</h3>
+          <div class="deployment-address"><code>${esc(contract.address)}</code></div>
+          <div>Deployment gas: <strong>${esc(contract.deployGas)}</strong></div>
+          ${transactionCard({ action: `${contract.name} deployment`, hash: contract.deployTx, blockNumber: contract.deployBlock })}
+        </article>`;
+      }).join("");
+    }
+
+    function renderPolicy() {
+      const session = data.session;
+      const balances = data.finalBalances;
+      const whitelist = session.payees.map((payee) => `
+        <div class="field"><span class="label">Whitelisted payee</span><code>${esc(payee)}</code></div>
+        <details><summary>Verify whitelist membership</summary>${command(payeeCommand(payee))}</details>
+      `).join("");
+
+      byId("policy-content").innerHTML = `<article class="card">
+        <div class="card-head">
+          <h3>Agent policy session</h3>
+          <div><span class="badge fail">revoked = ${esc(session.revoked)}</span> <span class="badge fail">active = ${esc(session.active)}</span></div>
+        </div>
+        <div class="grid">
+          ${field("Agent signer", `<code>${esc(session.agentSigner)}</code>`)}
+          ${field("Total cap", amount(session.totalCap, session.totalCapHuman))}
+          ${field("Per-transaction cap", amount(session.perTxCap, session.perTxCapHuman))}
+          ${field("Spent", amount(session.spent, session.spentHuman))}
+          ${field("Arithmetic remaining: totalCap − spent", amount(session.arithmeticRemaining, session.arithmeticRemainingHuman))}
+          ${field("On-chain remainingCap()", amount(session.remainingCapOnChain, session.remainingCapOnChainHuman))}
+          ${field("Expiry", `<strong>${esc(session.expiryHKT)} HKT</strong><code>${esc(session.expiry)}</code>`)}
+          ${field("Vault tUSDP balance", amount(balances.vaultTUSDP, balances.vaultTUSDPHuman))}
+          ${field("Payee received across demo", amount(balances.payeeReceivedTotal, balances.payeeReceivedTotalHuman))}
+          ${field("Payee final tUSDP balance", amount(balances.payeeTUSDP, balances.payeeTUSDPHuman))}
+        </div>
+        <div class="explanation"><strong>Why on-chain remaining is zero:</strong> the session is revoked and inactive. The contract returns 0 when the session is revoked OR inactive OR expired. The arithmetic capacity is still totalCap − spent = ${esc(session.arithmeticRemainingHuman)}; the zero result does not mean that capacity was exhausted.</div>
+        <h4>Whitelist</h4>
+        ${whitelist}
+        <h4>Session lifecycle transactions</h4>
+        ${transactionCard(session.createSessionTransaction)}
+        ${transactionCard(session.revokeSessionTransaction)}
+        <h4>Read-only policy and balance verification</h4>
+        <p>Session tuple:</p>${command(sessionCommand())}
+        <p>On-chain remaining capacity:</p>${command(remainingCapCommand())}
+        <p>Vault token balance:</p>${command(balanceCommand(data.contracts.vault.address))}
+        <p>Payee token balance:</p>${command(balanceCommand(data.roles.payee))}
+      </article>`;
+    }
+
+    function isInvoiceLifecycleTransaction(tx) {
+      const action = tx.action.replace(/^S\d+\s+/, "");
+      return /^(createInvoice|payInvoice|confirmDelivery|raiseDispute|resolveDispute)/.test(action);
+    }
+
+    function invoiceTransactions(invoiceId) {
+      return data.scenarios
+        .filter((scenario) => scenario.invoiceId === invoiceId)
+        .flatMap((scenario) => scenario.transactions.filter(isInvoiceLifecycleTransaction));
+    }
+
+    function optionalTimestamp(label, timestamp, hkt) {
+      if (Number(timestamp) === 0) return "";
+      return field(label, `<strong>${esc(hkt)}</strong><code>${esc(timestamp)}</code>`);
+    }
+
+    function renderInvoices() {
+      byId("invoice-content").innerHTML = Object.entries(data.invoices).map(([label, invoice]) => {
+        const transactions = invoiceTransactions(invoice.invoiceId);
+        return `<article class="card">
+          <div class="card-head">
+            <h3>Invoice ${esc(label)}</h3>
+            <span class="badge neutral">${esc(invoice.status)} · ${esc(invoice.statusName)}</span>
+          </div>
+          <div class="grid">
+            ${field("Invoice ID (bytes32)", `<code>${esc(invoice.invoiceId)}</code>`)}
+            ${field("Payee", `<code>${esc(invoice.payee)}</code>`)}
+            ${field("Amount", amount(invoice.amount, invoice.amountHuman))}
+            ${field("Due date", `<strong>${esc(invoice.dueHKT)} HKT</strong><code>${esc(invoice.dueTimestamp)}</code>`)}
+            ${field("Final escrow status", `<strong>${esc(invoice.statusName)}</strong><code>enum ${esc(invoice.status)}</code>`)}
+            ${optionalTimestamp("Funded at", invoice.fundedAt, invoice.fundedAtHKT)}
+            ${optionalTimestamp("Challenge deadline", invoice.challengeDeadline, invoice.challengeDeadlineHKT)}
+          </div>
+          <h4>Invoice transactions</h4>
+          ${transactions.length ? transactions.map(transactionCard).join("") : '<p class="empty">No invoice lifecycle transactions in the source ledger.</p>'}
+          <h4>Read-only invoice verification</h4>
+          <p>Invoice tuple:</p>${command(invoiceCommand(invoice.invoiceId))}
+          <p>Payee whitelist result:</p>${command(payeeCommand(invoice.payee))}
+        </article>`;
+      }).join("");
+    }
+
+    const REASON_GLOSSES = new Map([
+      ["全部链上检查通过，批准支付", "All on-chain checks passed, payment approved"],
+      ["发票金额超过 session 单笔上限", "Amount exceeds the session per-transaction cap"],
+      ["收款人不在 session 白名单", "Payee is not on the session whitelist"],
+      ["发票链上状态不是 Open，视为已处理或重复提交", "Invoice is not Open on chain, treated as already processed or a duplicate"],
+      ["session 不存在、已撤销或未激活；logDecision 无法上链，仅链下记录", "Session missing, revoked or inactive; logDecision cannot go on chain, recorded off chain only"]
+    ]);
+    const CHECK_LABELS = {
+      validFormat: "Valid format",
+      invoiceRegistered: "Invoice registered",
+      invoiceOpen: "Invoice Open",
+      sessionValid: "Session valid",
+      payeeAllowed: "Payee allowed",
+      withinPerTxCap: "Within per-tx cap",
+      withinRemainingCap: "Within remaining cap",
+      vaultHasBalance: "Vault has balance",
+      invoiceNotExpired: "Invoice not expired"
+    };
+
+    function sameDecision(left, right) {
+      return left.invoiceId === right.invoiceId
+        && left.outcome === right.outcome
+        && left.decisionHash === right.decisionHash;
+    }
+
+    function renderDecisions() {
+      byId("decision-content").innerHTML = data.decisions.map((record) => {
+        const decision = record.decision;
+        const scenario = data.scenarios.find((item) => sameDecision(item.decision, decision));
+        const outcomeName = data.outcomeNames[String(decision.outcome)];
+        const outcomeClass = decision.outcome === 0 ? "pass" : "fail";
+        const gloss = REASON_GLOSSES.get(decision.reason) || "No English gloss recorded for this source string.";
+        const checks = Object.entries(decision.checks).map(([name, passed]) => `
+          <li><span>${esc(CHECK_LABELS[name] || name)}</span><span class="badge ${passed ? "pass" : "fail"}">${passed ? "PASS" : "FAIL"}</span></li>
+        `).join("");
+        const transactions = record.txs.length
+          ? record.txs.map(transactionCard).join("")
+          : '<p class="empty">No relayer transactions: the revoked session prevented logDecision from going on chain; this decision is recorded off chain only.</p>';
+        const simulation = decision.simulation
+          ? field("simulatePay result", `<span class="badge fail">revert</span><code>${esc(decision.simulation.revertReason)}</code>`)
+          : "";
+        const revokedCommands = decision.outcome === 7
+          ? `<p>Revoked session tuple:</p>${command(sessionCommand())}<p>On-chain remaining capacity:</p>${command(remainingCapCommand())}`
+          : "";
+        return `<article class="card">
+          <div class="card-head">
+            <h3>${esc(scenario.id)} · ${esc(scenario.titleEn)}</h3>
+            <span class="badge ${outcomeClass}">${esc(decision.outcome)} · ${esc(outcomeName)}</span>
+          </div>
+          <div class="grid">
+            ${field("Invoice ID", `<code>${esc(decision.invoiceId)}</code>`)}
+            ${field("Payee", `<code>${esc(decision.payee)}</code>`)}
+            ${field("Decision amount", amount(decision.amount, decision.amountHuman))}
+            ${field("Decided at", `<code>${esc(decision.decidedAt)}</code>`)}
+            ${field("Recorded at", `<code>${esc(record.recordedAt)}</code>`)}
+            ${simulation}
+          </div>
+          <h4>Decision reason</h4>
+          <div class="reason"><p lang="zh-CN">${esc(decision.reason)}</p><p><strong>English:</strong> ${esc(gloss)}</p></div>
+          <div class="decision-hash"><span class="label"><strong>decisionHash</strong></span><code class="full-hash">${esc(decision.decisionHash)}</code></div>
+          <h4>Policy checks</h4>
+          <ul class="checks">${checks}</ul>
+          <h4>Decision transactions</h4>
+          ${transactions}
+          <h4>Read-only decision verification</h4>
+          <p>Associated invoice tuple:</p>${command(invoiceCommand(decision.invoiceId))}
+          <p>Payee whitelist result:</p>${command(payeeCommand(decision.payee))}
+          ${revokedCommands}
+        </article>`;
+      }).join("");
+    }
+
+    // No fetch, wallet provider, signer, or transaction API is used anywhere.
+    try {
+      if (!data) throw new Error("data.js did not define window.POLICYPAY_DATA. Run the generator first.");
+      renderDeployments();
+      renderPolicy();
+      renderInvoices();
+      renderDecisions();
+    } catch (error) {
+      const box = byId("render-error");
+      box.style.display = "block";
+      box.textContent = `Unable to render the verified snapshot: ${error.message}`;
+    }
+  </script>
+</body>
+</html>

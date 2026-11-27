@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-11-26T19:53:41.046Z",
+  "decision": {
+    "invoiceId": "0xf3161e8430b6d18519576fda14f3d84c84ca51a1e5c674d62dec99fed8b0a55f",
+    "payee": "0x831BdadD23e413760E6e464dE0b2A4FaedE2aF1d",
+    "amount": "10000000",
+    "dueTimestamp": 1796327546,
+    "outcome": 7,
+    "reason": "session 不存在、已撤销或未激活；logDecision 无法上链，仅链下记录",
+    "checks": {
+      "validFormat": true,
+      "invoiceRegistered": true,
+      "invoiceOpen": true,
+      "sessionValid": false,
+      "payeeAllowed": false,
+      "withinPerTxCap": false,
+      "withinRemainingCap": false,
+      "vaultHasBalance": false,
+      "invoiceNotExpired": false
+    },
+    "decisionHash": "0xa7bc234f36f13d430ec47d73f4b191aa9a17cbda420302e73fb256ca7d8adf0e",
+    "decidedAt": "2026-11-26T19:53:40.495Z",
+    "simulation": {
+      "success": false,
+      "revertReason": "SessionIsRevoked"
+    }
+  },
+  "txs": []
+}

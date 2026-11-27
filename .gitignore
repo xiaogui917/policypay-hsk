@@ -1,0 +1,20 @@
+# Secrets / keys — never commit. Test keypairs live in ~/.secrets, outside this repo.
+.secrets/
+*.pem
+*.key
+*keypair*.json
+.env
+.env.*
+
+# Build outputs (regenerable — see README for rebuild commands)
+project/out/
+project/cache/
+project/broadcast/
+agent/node_modules/
+agent/dist/
+tools/__pycache__/
+*.pyc
+
+# Local tooling config
+.codeartsdoer/
+.DS_Store

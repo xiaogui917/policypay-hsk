@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-11-26T19:53:23.990Z",
+  "decision": {
+    "invoiceId": "0xe1219fc824dda2fd71fbb50124de08d7be38e4e9aa1fb3bc903fa97b82ee6239",
+    "payee": "0x831BdadD23e413760E6e464dE0b2A4FaedE2aF1d",
+    "amount": "10000000",
+    "dueTimestamp": 1796327546,
+    "outcome": 0,
+    "reason": "全部链上检查通过，批准支付",
+    "checks": {
+      "validFormat": true,
+      "invoiceRegistered": true,
+      "invoiceOpen": true,
+      "sessionValid": true,
+      "payeeAllowed": true,
+      "withinPerTxCap": true,
+      "withinRemainingCap": true,
+      "vaultHasBalance": true,
+      "invoiceNotExpired": true
+    },
+    "decisionHash": "0x18b9bec14d05521730ae99875bee472712ec0a8574f07f23cb28d8858f8b6c9d",
+    "decidedAt": "2026-11-26T19:53:15.408Z"
+  },
+  "txs": [
+    {
+      "action": "payInvoice",
+      "hash": "0x5a056510c1237d96bc0298bd01764a5d23beda58ddc1de80efc8e555651eb99b",
+      "explorerUrl": "https://testnet-explorer.hskchain.net/tx/0x5a056510c1237d96bc0298bd01764a5d23beda58ddc1de80efc8e555651eb99b",
+      "status": "success",
+      "blockNumber": "36268072"
+    },
+    {
+      "action": "logDecision",
+      "hash": "0xd73ee8f0d5c4ddf397700e05e711c3fe0ea00d8add410964eec13730096d5ccd",
+      "explorerUrl": "https://testnet-explorer.hskchain.net/tx/0xd73ee8f0d5c4ddf397700e05e711c3fe0ea00d8add410964eec13730096d5ccd",
+      "status": "success",
+      "blockNumber": "36268074"
+    }
+  ]
+}

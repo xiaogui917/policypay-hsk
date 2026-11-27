@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-11-26T19:52:43.744Z",
+  "decision": {
+    "invoiceId": "0xb3e97f40fa43e5f4e347b917486c326cd56beb6589bd9112d50021ddc1f57e7f",
+    "payee": "0x831BdadD23e413760E6e464dE0b2A4FaedE2aF1d",
+    "amount": "10000000",
+    "dueTimestamp": 1796327546,
+    "outcome": 0,
+    "reason": "\u5168\u90e8\u94fe\u4e0a\u68c0\u67e5\u901a\u8fc7\uff0c\u6279\u51c6\u652f\u4ed8",
+    "checks": {
+      "validFormat": true,
+      "invoiceRegistered": true,
+      "invoiceOpen": true,
+      "sessionValid": true,
+      "payeeAllowed": true,
+      "withinPerTxCap": true,
+      "withinRemainingCap": true,
+      "vaultHasBalance": true,
+      "invoiceNotExpired": true
+    },
+    "decisionHash": "0x087c4024f838985a0fe3047bf1d589f258c273515c9e2822932ab78852a239e4",
+    "decidedAt": "2026-11-26T19:52:36.178Z"
+  },
+  "txs": [
+    {
+      "action": "payInvoice",
+      "hash": "0x1e091b73ffaa5b701c398e209798c29719e2f8059e619ef0502875593725d857",
+      "explorerUrl": "https://testnet-explorer.hskchain.net/tx/0x1e091b73ffaa5b701c398e209798c29719e2f8059e619ef0502875593725d857",
+      "status": "success",
+      "blockNumber": "36268052"
+    },
+    {
+      "action": "logDecision",
+      "hash": "0xae5e79905c0b95c47602bee68d55a53bc657ff6d8d6030c2884b9706b8137d90",
+      "explorerUrl": "https://testnet-explorer.hskchain.net/tx/0xae5e79905c0b95c47602bee68d55a53bc657ff6d8d6030c2884b9706b8137d90",
+      "status": "success",
+      "blockNumber": "36268054"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-11-26T19:52:56.049Z",
+  "decision": {
+    "invoiceId": "0x67a5018e856b1d4181d17573667e2ffc262c5d842bcc97a4bd212bcdf5d5dcde",
+    "payee": "0x831BdadD23e413760E6e464dE0b2A4FaedE2aF1d",
+    "amount": "50000000",
+    "dueTimestamp": 1796327546,
+    "outcome": 1,
+    "reason": "发票金额超过 session 单笔上限",
+    "checks": {
+      "validFormat": true,
+      "invoiceRegistered": true,
+      "invoiceOpen": true,
+      "sessionValid": true,
+      "payeeAllowed": true,
+      "withinPerTxCap": false,
+      "withinRemainingCap": false,
+      "vaultHasBalance": false,
+      "invoiceNotExpired": false
+    },
+    "decisionHash": "0x7d32edb770484351378ed7da80eee2d6dc553b95b382bb314554d30c2678de65",
+    "decidedAt": "2026-11-26T19:52:52.799Z"
+  },
+  "txs": [
+    {
+      "action": "logDecision",
+      "hash": "0x420f62f58535e916960b2a90b2b10331abb24e39bc07363d3d79b1db39bf02bf",
+      "explorerUrl": "https://testnet-explorer.hskchain.net/tx/0x420f62f58535e916960b2a90b2b10331abb24e39bc07363d3d79b1db39bf02bf",
+      "status": "success",
+      "blockNumber": "36268060"
+    }
+  ]
+}
